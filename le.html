@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TWO HELLS // PROTOCOL</title>
+<style>
+  /* --- HUMAN & WARM AESTHETIC --- */
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
+
+  :root {
+    --bg: #050505;
+    --bg-paper: #161618;
+    --text-main: #dcdcdc;
+    --text-dim: #7a7a7a;
+    --accent-gold: #cfaa68;
+    --accent-blood: #8a2be2;
+    --font-serif: 'Cormorant Garamond', serif;
+    --font-mono: 'Space Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { 
+    scroll-behavior: smooth; 
+    scroll-snap-type: y mandatory; 
+    background: var(--bg);
+    cursor: none;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text-main);
+    font-family: var(--font-serif);
+    overflow-x: hidden;
+    height: 100vh;
+    width: 100vw;
+    background-image: url("image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.07'/%3E%3C/svg%3E");
+  }
+
+  /* --- BACKGROUND SECRETS (INVISIBLE UNTIL HOVER) --- */
+  .bg-secrets {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .bg-secret-text {
+    position: absolute;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    /* COMPLETELY INVISIBLE INITIALLY */
+    color: rgba(255, 255, 255, 0); 
+    opacity: 0;
+    white-space: nowrap;
+    user-select: none;
+    transform: rotate(var(--rot));
+    /* Smooth transition for the reveal effect */
+    transition: opacity 0.3s ease, color 0.3s ease, transform 0.3s ease;
+    will-change: opacity, transform;
+    text-shadow: 0 0 5px rgba(255,255,255,0.8);
+  }
+
+  /* --- CUSTOM CURSOR --- */
+  .cursor-dot, .cursor-ring {
+    position: fixed;
+    top: 0; left: 0;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+  }
+  
+  .cursor-dot {
+    width: 6px; height: 6px;
+    background: var(--text-main);
+    transition: background 0.3s;
+  }
+
+  .cursor-ring {
+    width: 40px; height: 40px;
+    border: 1px solid rgba(220, 220, 220, 0.2);
+    transition: all 0.15s ease-out;
+  }
+
+  body.anxious .cursor-dot { background: var(--accent-blood); }
+  body.anxious .cursor-ring { 
+    border-color: rgba(138, 43, 226, 0.4); 
+    width: 70px; height: 70px;
+  }
+
+  /* --- SECTIONS --- */
+  section {
+    height: 100vh;
+    width: 100%;
+    position: relative;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding: 2rem;
+    z-index: 10;
+  }
+
+  /* --- SECTION 1: INTRO --- */
+  #s1 {
+    background: radial-gradient(circle at 50% 50%, #1f1f25 0%, #050505 80%);
+  }
+
+  .breath-light {
+    position: absolute;
+    width: 60vw;
+    height: 60vw;
+    background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: breatheSoft 6s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes breatheSoft {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.15); opacity: 0.8; }
+  }
+
+  .hero-content {
+    text-align: center;
+    z-index: 20;
+    opacity: 0;
+    animation: fadeIn 2s 1s forwards;
+    position: relative;
+  }
+
+  h1 {
+    font-size: clamp(3rem, 6vw, 5rem);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+    color: #fff;
+    cursor: none;
+  }
+
+  h1 em {
+    display: block;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--text-dim);
+    font-size: 0.6em;
+    margin-top: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .start-btn {
+    margin-top: 3rem;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--text-dim);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: none;
+    transition: all 0.5s;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+  }
+
+  .start-btn:hover {
+    border-color: var(--accent-gold);
+    color: var(--accent-gold);
+    background: rgba(207, 170, 104, 0.05);
+  }
+
+  /* --- SECTION 2: TERMINAL --- */
+  #s2 {
+    background: var(--bg-paper);
+  }
+
+  .memory-book {
+    width: 100%;
+    max-width: 600px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.05);
+    padding: 3rem;
+    border-radius: 2px;
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 1s ease;
+    position: relative;
+    z-index: 20;
+  }
+
+  .memory-book.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .terminal-header {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 1rem;
+    margin-bottom: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .memory-list {
+    list-style: none;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    line-height: 2.5;
+  }
+
+  .memory-item {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    padding: 0.5rem 0;
+    cursor: none;
+    transition: all 0.3s;
+    position: relative;
+    z-index: 20;
+  }
+
+  .memory-item:hover {
+    padding-left: 10px;
+    color: #fff;
+  }
+
+  .memory-item.danger:hover {
+    color: var(--accent-blood);
+  }
+  
+  .memory-item.secret { cursor: pointer; }
+  .memory-item.secret:hover { text-shadow: 0 0 10px rgba(207, 170, 104, 0.5); }
+  
+  .lock-icon { margin-left: 10px; font-size: 0.7rem; opacity: 0.5; }
+  .m-key { opacity: 0.5; font-weight: 300; }
+  .m-val { font-weight: 400; }
+
+  /* --- SECTION 3: STORY PANELS --- */
+  #s3 {
+    background: #0a0a0c;
+  }
+
+  .story-container {
+    width: 100%;
+    max-width: 800px;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .story-panel {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 1.5rem;
+    cursor: none;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .story-panel:hover {
+    background: rgba(255,255,255,0.06);
+    border-color: var(--accent-gold);
+    transform: translateX(10px);
+  }
+
+  .story-title {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: var(--accent-gold);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .story-content {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--text-dim);
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: all 0.6s ease;
+    font-style: italic;
+  }
+
+  .story-panel.active .story-content {
+    max-height: 1000px;
+    opacity: 1;
+    margin-top: 1rem;
+    color: #fff;
+  }
+
+  .story-panel.active .story-title::after { content: '[-]'; }
+  .story-title::after { content: '[+]'; font-weight: bold; }
+
+  /* --- SECTION 4: TRUTH --- */
+  #s4 {
+    background: var(--bg);
+  }
+
+  .truth-container {
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+    width: 100%;
+    max-width: 800px;
+    z-index: 20;
+  }
+
+  .truth-item {
+    position: relative;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: none;
+    perspective: 1000px;
+  }
+
+  .truth-front, .truth-back {
+    position: absolute;
+    font-size: 2rem;
+    font-style: italic;
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    backface-visibility: hidden;
+    text-align: center;
+    width: 100%;
+  }
+
+  .truth-front { color: var(--text-main); opacity: 1; transform: rotateX(0deg); }
+  .truth-back {
+    color: var(--accent-blood);
+    font-family: var(--font-mono);
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    opacity: 0;
+    transform: rotateX(90deg);
+    font-style: normal;
+    font-weight: 600;
+  }
+
+  .truth-item:hover .truth-front { opacity: 0; transform: rotateX(-90deg); }
+  .truth-item:hover .truth-back { opacity: 1; transform: rotateX(0deg); }
+
+  /* --- SECTION 5: TWO HELLS --- */
+  #s5 {
+    padding: 0;
+    display: flex;
+    flex-direction: row;
+  }
+
+  .hell-side {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 4rem;
+    position: relative;
+    transition: flex 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+    cursor: none;
+    overflow: hidden;
+    z-index: 20;
+  }
+
+  .hell-side:hover { flex: 1.4; }
+  .side-fire { background: linear-gradient(135deg, #1a0b0b 0%, #050505 100%); }
+  .side-ice { background: linear-gradient(135deg, #0b1a1f 0%, #050505 100%); }
+
+  .hell-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    opacity: 0.4;
+  }
+  .side-fire .hell-label { color: #d47f7f; }
+  .side-ice .hell-label { color: #7f9fd4; }
+
+  .hell-quote {
+    font-size: 1.8rem;
+    text-align: center;
+    line-height: 1.6;
+    max-width: 400px;
+    font-style: italic;
+    opacity: 0.8;
+  }
+  .side-fire .hell-quote { color: #f0caca; }
+  .side-ice .hell-quote { color: #cadef0; }
+
+  .center-text {
+    position: absolute;
+    bottom: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    text-align: center;
+    width: 100%;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 2s;
+    z-index: 30;
+  }
+
+  /* --- SECTION 6: PHONE --- */
+  #s6 {
+    background: #0a0a0c;
+  }
+
+  .phone-frame {
+    width: 300px;
+    height: 580px;
+    background: #111;
+    border-radius: 40px;
+    border: 8px solid #222;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    z-index: 20;
+  }
+
+  .phone-screen {
+    flex: 1;
+    background: #000;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    position: relative;
+  }
+
+  .chat-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #222;
+    margin-bottom: 15px;
+  }
+
+  .chat-avatar {
+    width: 40px; height: 40px;
+    background: #333;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+  }
+
+  .chat-name { font-family: var(--font-mono); font-size: 0.9rem; color: #fff; }
+  .chat-status { font-family: var(--font-mono); font-size: 0.7rem; color: #4caf50; }
+
+  .messages {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+  }
+
+  .bubble {
+    max-width: 85%;
+    padding: 10px 14px;
+    border-radius: 18px;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    font-family: var(--font-mono);
+    position: relative;
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: none;
+  }
+
+  .bubble.special {
+    background: #2a2a2a;
+    border: 1px solid var(--accent-gold);
+    color: #fff;
+    overflow: hidden;
+    transition: all 0.5s;
+  }
+  
+  .bubble.special .front-text { display: block; transition: opacity 0.3s; }
+  .bubble.special .back-text {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent-blood);
+    color: #fff;
+    font-size: 0.7rem;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.3s;
+    padding: 5px;
+    font-style: italic;
+    font-family: var(--font-serif);
+  }
+  .bubble.special:hover .front-text { opacity: 0; }
+  .bubble.special:hover .back-text { opacity: 1; }
+
+  @keyframes popIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .bubble.me { align-self: flex-end; background: #2a2a2a; color: #fff; border-bottom-right-radius: 4px; }
+  .bubble.her { align-self: flex-start; background: #1a1a1a; color: #ccc; border-bottom-left-radius: 4px; }
+
+  .typing-indicator {
+    align-self: flex-start;
+    background: #1a1a1a;
+    padding: 12px 16px;
+    border-radius: 18px;
+    border-bottom-left-radius: 4px;
+    display: none;
+    gap: 4px;
+    align-items: center;
+  }
+
+  .dot-bounce {
+    width: 6px; height: 6px;
+    background: #666;
+    border-radius: 50%;
+    animation: bounce 1.4s infinite ease-in-out both;
+  }
+  .dot-bounce:nth-child(1) { animation-delay: -0.32s; }
+  .dot-bounce:nth-child(2) { animation-delay: -0.16s; }
+
+  @keyframes bounce {
+    0%, 80%, 100% { transform: scale(0); }
+    40% { transform: scale(1); }
+  }
+
+  .final-status {
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: #444;
+    margin-top: 10px;
+    opacity: 0;
+    transition: opacity 1s;
+  }
+
+  /* --- SECTION 7: END & HEART --- */
+  #s7 {
+    background: var(--bg);
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .end-content {
+    max-width: 500px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 1s;
+    z-index: 20;
+  }
+
+  .end-content.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .end-text {
+    font-size: 1.5rem;
+    line-height: 1.8;
+    color: var(--text-dim);
+    margin-bottom: 2rem;
+  }
+
+  .end-text strong { color: #fff; font-weight: 400; }
+
+  .action-btn {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--text-dim);
+    padding: 1rem 2rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    cursor: none;
+    transition: all 0.5s;
+    border-radius: 50px;
+  }
+
+  .action-btn:hover {
+    border-color: var(--accent-blood);
+    color: var(--accent-blood);
+    background: rgba(138, 43, 226, 0.05);
+  }
+
+  .action-btn.dissolve {
+    opacity: 0;
+    transform: scale(0.9);
+    filter: blur(5px);
+    pointer-events: none;
+  }
+
+  /* --- ANATOMICAL HEART ANIMATION --- */
+  .heart-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 400px;
+    height: 400px;
+    z-index: 1000;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1s;
+  }
+
+  .heart-container.visible {
+    opacity: 1;
+  }
+
+  .human-heart {
+    width: 100%;
+    height: 100%;
+    fill: #a81c1c;
+    stroke: #5c0000;
+    stroke-width: 2;
+    filter: drop-shadow(0 0 15px rgba(168, 28, 28, 0.6));
+    transition: all 1s ease;
+  }
+
+  .heart-crack {
+    stroke: #000;
+    stroke-width: 4;
+    fill: none;
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    transition: stroke-dashoffset 2s ease-in-out;
+    opacity: 0;
+  }
+
+  .heart-broken .human-heart {
+    transform: scale(0.95);
+    filter: grayscale(100%) brightness(0.5);
+  }
+
+  .heart-broken .heart-crack {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  
+  .heart-part-left, .heart-part-right {
+    transition: transform 1.5s cubic-bezier(0.6, -0.28, 0.735, 0.045), opacity 1s;
+    transform-origin: center;
+  }
+  
+  .heart-broken .heart-part-left {
+    transform: translate(-60px, 60px) rotate(-15deg);
+    opacity: 0;
+  }
+  .heart-broken .heart-part-right {
+    transform: translate(60px, 60px) rotate(15deg);
+    opacity: 0;
+  }
+
+  /* --- HIDDEN BACKWARDS MESSAGES --- */
+  .hidden-msg {
+    position: absolute;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    color: rgba(255,255,255,0.03);
+    pointer-events: none;
+    white-space: nowrap;
+    transition: opacity 1s, color 1s;
+    z-index: 5;
+    transform: scaleX(-1); 
+    direction: rtl;
+  }
+  
+  .hidden-msg.revealed {
+    opacity: 0.6;
+    color: var(--accent-gold);
+    transform: scaleX(1);
+    direction: ltr;
+  }
+
+  /* --- GENERIC MODAL OVERLAY --- */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 5, 5, 0.95);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.8s ease;
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .modal-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .modal-title {
+    font-family: var(--font-mono);
+    font-size: 3rem;
+    color: var(--accent-gold);
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+  }
+
+  .modal-content {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.4rem;
+    max-width: 600px;
+    line-height: 1.8;
+    color: #fff;
+    white-space: pre-line;
+  }
+
+  .close-modal {
+    margin-top: 3rem;
+    background: none;
+    border: 1px solid #333;
+    color: #666;
+    padding: 0.5rem 2rem;
+    cursor: none;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    transition: color 0.3s, border-color 0.3s;
+  }
+  
+  .close-modal:hover {
+    color: #fff;
+    border-color: #fff;
+  }
+
+  /* --- LOCK INPUT MODAL --- */
+  .lock-input-container {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .lock-input {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--accent-gold);
+    color: #fff;
+    font-family: var(--font-mono);
+    font-size: 1.2rem;
+    text-align: center;
+    padding: 0.5rem;
+    width: 200px;
+    outline: none;
+    transition: width 0.5s;
+  }
+  
+  .lock-input:focus { width: 300px; }
+  
+  .lock-hint {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    font-family: var(--font-mono);
+    letter-spacing: 0.1em;
+  }
+
+  /* --- NAV --- */
+  .nav-indicator {
+    position: fixed;
+    right: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 100;
+  }
+
+  .nav-line {
+    width: 1px;
+    height: 40px;
+    background: rgba(255,255,255,0.1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .nav-line::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 0%;
+    background: var(--accent-gold);
+    transition: height 0.5s;
+  }
+
+  .nav-line.active::after { height: 100%; }
+
+  @keyframes fadeIn { to { opacity: 1; } }
+
+</style>
+</head>
+<body>
+
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+
+  <!-- Background Secrets Container -->
+  <div class="bg-secrets" id="bgSecrets"></div>
+
+  <div class="nav-indicator">
+    <div class="nav-line active"></div>
+    <div class="nav-line"></div>
+    <div class="nav-line"></div>
+    <div class="nav-line"></div>
+    <div class="nav-line"></div>
+    <div class="nav-line"></div>
+    <div class="nav-line"></div>
+  </div>
+
+  <!-- HIDDEN BACKWARDS MESSAGES -->
+  <div class="hidden-msg" style="top: 10%; left: 5%;">elle respirait et mon coeur sautait</div>
+  <div class="hidden-msg" style="top: 80%; right: 5%;">je t'aime encore et pour toujours</div>
+  <div class="hidden-msg" style="top: 30%; left: 2%;">baby hug a 5h du matin c'est la chose la plus douce</div>
+  <div class="hidden-msg" style="bottom: 15%; right: 10%;">tes levres etaient douces mais le baiser etait un feu</div>
+  <div class="hidden-msg" style="top: 50%; left: 50%; transform: translate(-50%, -50%) scaleX(-1);">i overdrinked coffee so that i forget about you</div>
+  <div class="hidden-msg" style="bottom: 5%; left: 20%;">you are my beautiful damned idol</div>
+  <div class="hidden-msg" style="top: 45%; right: 15%;">jattendrai ceci pour le restant de mes jours</div>
+
+  <!-- SECTION 1 -->
+  <section id="s1">
+    <div class="breath-light"></div>
+    <div class="hero-content">
+      <h1>Two Hells<br><em>// Protocol</em></h1>
+      <button class="start-btn" onclick="nextSection(1)">Begin</button>
+    </div>
+  </section>
+
+  <!-- SECTION 2: TERMINAL -->
+  <section id="s2">
+    <div class="memory-book" id="memoryBook">
+      <div class="terminal-header">
+        <span>OBSERVATIONS_LOG</span>
+        <span>03.10.1998</span>
+      </div>
+      <ul class="memory-list" id="memoryList">
+        <!-- Populated by JS -->
+      </ul>
+    </div>
+  </section>
+
+  <!-- SECTION 3: STORY PANELS -->
+  <section id="s3">
+    <div class="story-container">
+      <h2 style="font-family: var(--font-mono); color: var(--accent-gold); margin-bottom: 2rem; text-align: center; letter-spacing: 0.2em;">NOTRE HISTOIRE</h2>
+      
+      <!-- Phase 1 -->
+      <div class="story-panel" onclick="toggleStory(this)">
+        <div class="story-title">PHASE 1 : LE DÉBUT</div>
+        <div class="story-content">
+          Il était une fois une fille aux cheveux bouclés.<br>
+          Un peu folle. Un peu possessive. Beaucoup trop intense.<br><br>
+          Elle venait d'une déception. Elle disait qu'elle voulait juste ressentir l'amour. Mais au fond, elle voulait être choisie. Complètement.<br><br>
+          Et puis Tinder. Un match. Lina.<br>
+          Elle ne savait pas encore que ce prénom allait devenir une obsession douce, puis une obsession douloureuse.
+        </div>
+      </div>
+
+      <!-- Phase 2 -->
+      <div class="story-panel" onclick="toggleStory(this)">
+        <div class="story-title">PHASE 2 : L'OBSESSION</div>
+        <div class="story-content">
+          Au début c'était simple. Des messages. Des appels. Des nuits blanches.<br>
+          "Doudou…" "Baby…" "Je t'aime."<br><br>
+          Elle est tombée amoureuse la première fois que Lina s'est endormie au téléphone.<br>
+          Huit heures d'appel. Sa respiration douce. Comme une musique après une journée lourde.<br>
+          C'est là que son cœur a sauté. C'est là qu'elle a su.<br><br>
+          Trois ans à construire un monde à distance. De l'Écosse, des chiens, des vaches, une maison propre sans chaussures.<br>
+          Elle aimait tout chez Lina. Son côté princesse. Son côté enfant. Son introversion +++++.
+        </div>
+      </div>
+
+      <!-- Phase 3 -->
+      <div class="story-panel" onclick="toggleStory(this)">
+        <div class="story-title">PHASE 3 : LE FEU ET LA PEUR</div>
+        <div class="story-content">
+          Puis il y a eu le jour. Trois ans d'attente. Et enfin elle était devant elle.<br>
+          Une seule fois. Mais une fois gravée dans la peau.<br>
+          Ses bras autour d'elle. Sa chaleur. Son odeur.<br>
+          "Tes lèvres étaient douces mais le baiser était un feu."<br><br>
+          Mais l'amour intense cache toujours quelque chose. La peur.<br>
+          Elle avait peur de la perdre. Peur de ne pas être assez. Alors elle mentait.<br>
+          Dans sa tête, c'était rien. Dans le cœur de Lina, c'était une fissure.
+        </div>
+      </div>
+
+      <!-- Phase 4 -->
+      <div class="story-panel" onclick="toggleStory(this)">
+        <div class="story-title">PHASE 4 : LA TRAHISON</div>
+        <div class="story-content">
+          "Quand une relation va mal on communique ou on part. On ne trompe pas."<br>
+          Elle l'a trompée. Pas par manque d'amour. Par immaturité. Par égoïsme. Par peur.<br>
+          Et Lina a payé le prix. Crises d'angoisse. Doutes. Respiration coupée.<br><br>
+          "Tu ne m'as pas seulement blessée. Tu as détruit tout ce que nous avions construit."<br>
+          Et elle avait raison. Mais celle qui a trahi souffrait aussi.
+        </div>
+      </div>
+
+      <!-- Phase 5 -->
+      <div class="story-panel" onclick="toggleStory(this)">
+        <div class="story-title">PHASE 5 : LA FIN</div>
+        <div class="story-content">
+          Un jour, Lina a dit : "Je mérite mieux."<br>
+          Et elle avait raison. Alors elle est partie. Pas dans la haine. Dans la survie.<br><br>
+          Et celle qui reste ? Elle souffre.<br>
+          Elle regarde son téléphone. Elle attend un "hey".<br>
+          "Comment je peux aimer quelqu'un à ce point et l'avoir perdue par mes propres actes ?"<br><br>
+          Mais parce que certaines personnes deviennent ton "chez toi" même quand tu n'as plus le droit d'y entrer.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: TRUTH -->
+  <section id="s4">
+    <div class="truth-container">
+      <div class="truth-item">
+        <div class="truth-front">"Je vais arrêter."</div>
+        <div class="truth-back">Je mentais.</div>
+      </div>
+      <div class="truth-item">
+        <div class="truth-front">"C'est pour te protéger."</div>
+        <div class="truth-back">C'est par peur.</div>
+      </div>
+      <div class="truth-item">
+        <div class="truth-front">"Je t'aime."</div>
+        <div class="truth-back">Je t'ai trahie.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: TWO HELLS -->
+  <section id="s5">
+    <div class="hell-side side-fire">
+      <div class="hell-label">Enfer I</div>
+      <div class="hell-quote">"The hell where I burn because I miss you."</div>
+    </div>
+    <div class="hell-side side-ice">
+      <div class="hell-label">Enfer II</div>
+      <div class="hell-quote">"Or the hell where I burn for ending it."</div>
+    </div>
+    <div class="center-text" id="centerPoem"></div>
+  </section>
+
+  <!-- SECTION 6: PHONE -->
+  <section id="s6">
+    <div class="phone-frame">
+      <div class="phone-screen">
+        <div class="chat-header">
+          <div class="chat-avatar">🌙</div>
+          <div>
+            <div class="chat-name">Lina</div>
+            <div class="chat-status" id="chatStatus">en ligne</div>
+          </div>
+        </div>
+        <div class="messages" id="messagesArea">
+          <div class="bubble me">Tu dors ?</div>
+          <div class="bubble me">Je sais que j'ai tout cassé.</div>
+          <div class="bubble me">Réponds moi...</div>
+          <div class="typing-indicator" id="typingIndicator">
+            <div class="dot-bounce"></div>
+            <div class="dot-bounce"></div>
+            <div class="dot-bounce"></div>
+          </div>
+          <div id="specialMessageContainer" style="display:none;"></div>
+        </div>
+        <div class="final-status" id="finalStatus">Vu à 03:00</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: END & HEART -->
+  <section id="s7">
+    <div class="end-content" id="endContent">
+      <p class="end-text">
+        Je n'enverrai jamais ce message.<br>
+        Mais <strong>je le porterai toute ma vie.</strong>
+      </p>
+      <button class="action-btn" id="deleteBtn" onclick="breakHeart()">Supprimer le brouillon</button>
+    </div>
+  </section>
+
+  <!-- ANATOMICAL HEART CONTAINER (Hidden initially) -->
+  <div class="heart-container" id="heartContainer">
+    <svg viewBox="0 0 300 300" class="human-heart" id="humanHeart">
+      <!-- Realistic Anatomical Heart Path Approximation -->
+      <g class="heart-part-left">
+        <path d="M150 260 C80 200 40 150 40 100 C40 50 80 30 120 60 C135 70 145 85 150 95 C155 85 165 70 180 60 C220 30 260 50 260 100 C260 150 220 200 150 260 Z" fill="#a81c1c" stroke="#5c0000" stroke-width="3"/>
+        <!-- Internal Details (Veins/Arteries) -->
+        <path d="M120 60 Q100 80 90 120" stroke="#800000" stroke-width="2" fill="none"/>
+        <path d="M180 60 Q200 80 210 120" stroke="#800000" stroke-width="2" fill="none"/>
+        <path d="M130 40 L130 20" stroke="#a81c1c" stroke-width="15" stroke-linecap="round"/>
+        <path d="M150 35 L150 15" stroke="#a81c1c" stroke-width="12" stroke-linecap="round"/>
+        <path d="M170 40 L170 20" stroke="#a81c1c" stroke-width="15" stroke-linecap="round"/>
+      </g>
+      <g class="heart-part-right">
+         <!-- Duplicate for splitting effect logic if needed, but using single path for simplicity with mask or just CSS transform on group -->
+      </g>
+      
+      <!-- The Crack -->
+      <path class="heart-crack" d="M150 95 L145 120 L160 150 L140 190 L150 240" />
+    </svg>
+  </div>
+
+  <!-- GENERIC MODAL OVERLAY -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-title" id="modalTitle"></div>
+    <div class="modal-content" id="modalContent"></div>
+    
+    <div class="lock-input-container" id="lockInputContainer" style="display:none;">
+        <input type="text" class="lock-input" id="lockInput" placeholder="A toi..." autocomplete="off">
+        <div class="lock-hint" id="lockHint"></div>
+    </div>
+
+    <button class="close-modal" onclick="closeModal()">FERMER</button>
+  </div>
+
+<script>
+  // --- BACKGROUND SECRETS GENERATOR & PROXIMITY LOGIC ---
+  const bgSecretsContainer = document.getElementById('bgSecrets');
+  // Specific phrases requested
+  const secretPhrases = ["Lina", "Je t'aime", "I miss you", "Loulouty", "Welili", "Twhchtk"];
+  const secretElements = [];
+  
+  // Create 200 scattered texts to cover the whole site densely
+  for (let i = 0; i < 200; i++) {
+    const el = document.createElement('div');
+    el.className = 'bg-secret-text';
+    el.textContent = secretPhrases[Math.floor(Math.random() * secretPhrases.length)];
+    
+    const top = Math.random() * 100;
+    const left = Math.random() * 100;
+    const rot = (Math.random() * 360) - 180;
+    const size = Math.random() * 0.5 + 0.7; // Slightly larger base size
+    
+    el.style.top = top + '%';
+    el.style.left = left + '%';
+    el.style.setProperty('--rot', rot + 'deg');
+    el.style.fontSize = size + 'rem';
+    
+    bgSecretsContainer.appendChild(el);
+    // Store pixel positions relative to window for calculation
+    secretElements.push({ el, xPct: left, yPct: top }); 
+  }
+
+  // Proximity Logic on Mouse Move
+  document.addEventListener('mousemove', (e) => {
+    const mouseX = e.clientX;
+    const mouseY = e.clientY;
+    const windowWidth = window.innerWidth;
+    const windowHeight = window.innerHeight;
+
+    secretElements.forEach(item => {
+      // Convert % stored in item to current pixels
+      const elX = (item.xPct / 100) * windowWidth;
+      const elY = (item.yPct / 100) * windowHeight;
+      
+      // Calculate distance
+      const dist = Math.hypot(mouseX - elX, mouseY - elY);
+      
+      // Threshold for visibility (150px radius)
+      if (dist < 150) {
+        const opacity = 1 - (dist / 150);
+        // Make it bright white when close
+        item.el.style.opacity = Math.max(0.1, opacity); 
+        item.el.style.color = `rgba(255, 255, 255, ${opacity})`;
+        item.el.style.transform = `rotate(${item.el.style.getPropertyValue('--rot')}) scale(1.2)`;
+        item.el.style.zIndex = 1; // Bring to front slightly
+      } else {
+        // COMPLETELY INVISIBLE when far
+        item.el.style.opacity = 0; 
+        item.el.style.color = 'rgba(255, 255, 255, 0)';
+        item.el.style.transform = `rotate(${item.el.style.getPropertyValue('--rot')}) scale(1)`;
+        item.el.style.zIndex = 0;
+      }
+    });
+  });
+
+  // --- CURSOR ---
+  const cursorDot = document.querySelector('.cursor-dot');
+  const cursorRing = document.querySelector('.cursor-ring');
+  let mouseX = 0, mouseY = 0;
+  let ringX = 0, ringY = 0;
+  let lastX = 0, lastY = 0;
+
+  document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    const speed = Math.hypot(mouseX - lastX, mouseY - lastY);
+    lastX = mouseX; lastY = mouseY;
+    if (speed > 20) {
+      document.body.classList.add('anxious');
+      setTimeout(() => document.body.classList.remove('anxious'), 200);
+    }
+  });
+
+  function animateCursor() {
+    cursorDot.style.left = mouseX + 'px';
+    cursorDot.style.top = mouseY + 'px';
+    ringX += (mouseX - ringX) * 0.15;
+    ringY += (mouseY - ringY) * 0.15;
+    cursorRing.style.left = ringX + 'px';
+    cursorRing.style.top = ringY + 'px';
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+
+  // --- NAVIGATION ---
+  function nextSection(index) {
+    document.querySelectorAll('section')[index].scrollIntoView({ behavior: 'smooth' });
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const index = Array.from(document.querySelectorAll('section')).indexOf(entry.target);
+        document.querySelectorAll('.nav-line')[index].classList.add('active');
+        document.querySelectorAll('.nav-line').forEach((l, i) => {
+          if (i !== index) l.classList.remove('active');
+        });
+
+        if (entry.target.id === 's2') loadMemories();
+        if (entry.target.id === 's5') typePoem();
+        if (entry.target.id === 's6') startPhoneDrama();
+        if (entry.target.id === 's7') {
+          document.getElementById('endContent').classList.add('visible');
+        }
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('section').forEach(sec => observer.observe(sec));
+
+  // --- STORY PANELS ---
+  function toggleStory(panel) {
+    document.querySelectorAll('.story-panel').forEach(p => {
+      if (p !== panel) p.classList.remove('active');
+    });
+    panel.classList.toggle('active');
+  }
+
+  // --- MEMORIES & MODALS ---
+  const memories = [
+    { k: 'Prénom', v: 'Lina', type: 'safe', content: { title: 'LINA', text: "Un prénom devenu une religion.\nUne obsession douce.\nUne obsession douloureuse." } },
+    { k: 'Née le', v: '03 Octobre 1998', type: 'safe', content: { title: '03.10.1998', text: "Le jour où tu es née, le monde ne savait pas\nqu'il venait de créer mon futur chez-moi.\n\n25 ans. Elle 26.\nLa distance : infinie." } },
+    { k: 'Peur', v: 'Seule', type: 'danger', locked: true, content: { title: 'PEUR', text: "J'avais peur de te perdre.\nPeur de ne pas être assez.\nPeur de te voir t'éloigner.\nAlors j'ai menti.\nDes petits mensonges pour éviter ta colère.\nMais dans ta tête, c'était une fissure.\nDans mon cœur, c'était la fin." } },
+    { k: 'Médicaments', v: 'Anxiolytiques', type: 'danger', locked: true, content: { title: 'PILULES', text: "Tu dors avec les pilules pour le stress.\nMoi je bois du café pour t'oublier.\nWellp, here I am.\nThinking about you even more now." } },
+    { k: 'Statut', v: 'Disparue', type: 'danger', locked: true, content: { title: 'DISPARUE', text: "Je check mon téléphone every second.\nWaiting for a miracle.\nI check everything every second waiting for smthng but ntn.\n\nJuste le statut : Vu à 03:00." } },
+    { k: 'Couleur', v: 'Bleu Nuit', type: 'safe' },
+    { k: 'Dernier appel', v: '03:00 AM', type: 'danger', locked: true, content: { title: '03:00 AM', text: "L'heure des crises.\nL'heure où tu dors avec les pilules.\nL'heure où je dors avec ton nom.\n\nTu dors avec les pilules ?\nMoi je dors avec ton nom." } },
+  ];
+
+  let memoriesLoaded = false;
+  function loadMemories() {
+    if (memoriesLoaded) return;
+    memoriesLoaded = true;
+    const list = document.getElementById('memoryList');
+    const book = document.getElementById('memoryBook');
+    book.classList.add('visible');
+
+    memories.forEach((m, i) => {
+      setTimeout(() => {
+        const li = document.createElement('li');
+        li.className = `memory-item ${m.type}`;
+        if (m.content) li.classList.add('secret');
+        let lockHtml = m.locked ? '<span class="lock-icon">🔒</span>' : '';
+        li.innerHTML = `<span class="m-key">${m.k}</span><span class="m-val">${m.v}${lockHtml}</span>`;
+        if (m.content) li.onclick = () => handleMemoryClick(m);
+        list.appendChild(li);
+      }, i * 300);
+    });
+  }
+
+  function handleMemoryClick(memory) {
+    const overlay = document.getElementById('modalOverlay');
+    const tEl = document.getElementById('modalTitle');
+    const cEl = document.getElementById('modalContent');
+    const lockContainer = document.getElementById('lockInputContainer');
+    const input = document.getElementById('lockInput');
+    const hint = document.getElementById('lockHint');
+
+    lockContainer.style.display = 'none';
+    input.value = '';
+    input.placeholder = "A toi...";
+    input.style.color = "#fff";
+    hint.textContent = "";
+
+    if (memory.locked) {
+        tEl.textContent = "VERROUILLÉ";
+        cEl.textContent = "Ce souvenir est protégé par un code.";
+        lockContainer.style.display = 'flex';
+        overlay.classList.add('active');
+        setTimeout(() => input.focus(), 100);
+
+        input.oninput = (e) => {
+            const val = e.target.value.toLowerCase();
+            if (val === 'lina') {
+                input.placeholder = "La réponse à tous mes désirs";
+                input.style.color = "var(--accent-gold)";
+                hint.textContent = "Accès autorisé...";
+                setTimeout(() => showMemoryContent(memory), 800);
+            }
+        };
+    } else {
+        showMemoryContent(memory);
+    }
+  }
+
+  function showMemoryContent(memory) {
+    const overlay = document.getElementById('modalOverlay');
+    document.getElementById('modalTitle').textContent = memory.content.title;
+    document.getElementById('modalContent').textContent = memory.content.text;
+    document.getElementById('lockInputContainer').style.display = 'none';
+    overlay.classList.add('active');
+  }
+
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('active');
+    const input = document.getElementById('lockInput');
+    input.oninput = null;
+  }
+
+  // --- POEM ---
+  let poemTyped = false;
+  function typePoem() {
+    if (poemTyped) return;
+    poemTyped = true;
+    const text = "God has a hell of fire.\nI have a hell of your name.";
+    const el = document.getElementById('centerPoem');
+    let i = 0;
+    function type() {
+      if (i < text.length) {
+        el.textContent += text.charAt(i) === '\n' ? '\n' : text.charAt(i);
+        i++;
+        setTimeout(type, 60);
+      } else { el.style.opacity = 1; }
+    }
+    type();
+  }
+
+  // --- PHONE DRAMA ---
+  let phoneStarted = false;
+  function startPhoneDrama() {
+    if (phoneStarted) return;
+    phoneStarted = true;
+    const dots = document.getElementById('typingIndicator');
+    const status = document.getElementById('chatStatus');
+    const final = document.getElementById('finalStatus');
+    const area = document.getElementById('messagesArea');
+    const specialContainer = document.getElementById('specialMessageContainer');
+
+    setTimeout(() => { status.textContent = "en train d'écrire..."; dots.style.display = 'flex'; area.scrollTop = area.scrollHeight; }, 2000);
+    setTimeout(() => { dots.style.display = 'none'; status.textContent = "en ligne"; }, 6000);
+    setTimeout(() => { status.textContent = "en train d'écrire..."; dots.style.display = 'flex'; }, 9000);
+    setTimeout(() => { dots.style.display = 'none'; status.textContent = "en ligne"; }, 14000);
+    setTimeout(() => { status.textContent = "hors ligne"; status.style.color = "#555"; final.style.opacity = 1; }, 17000);
+
+    setTimeout(() => {
+        const bubble = document.createElement('div');
+        bubble.className = 'bubble special';
+        bubble.innerHTML = `<span class="front-text">Doudou je t'aime</span><span class="back-text">J'attendrai ceci pour le restant de mes jours</span>`;
+        specialContainer.appendChild(bubble);
+        specialContainer.style.display = 'block';
+        area.scrollTop = area.scrollHeight;
+    }, 21000);
+  }
+
+  // --- ANATOMICAL HEART BREAK ANIMATION ---
+  function breakHeart() {
+    const btn = document.getElementById('deleteBtn');
+    const content = document.getElementById('endContent');
+    const heartContainer = document.getElementById('heartContainer');
+    const heartSvg = document.getElementById('humanHeart');
+
+    // 1. Fade out content
+    content.style.opacity = '0';
+    btn.style.pointerEvents = 'none';
+
+    setTimeout(() => {
+        content.style.display = 'none';
+        
+        // 2. Show Heart
+        heartContainer.classList.add('visible');
+        
+        // 3. Break Heart after a moment
+        setTimeout(() => {
+            heartSvg.classList.add('heart-broken');
+            
+            // 4. Fade out heart eventually
+            setTimeout(() => {
+                heartContainer.style.opacity = '0';
+            }, 4000);
+        }, 1500);
+    }, 1000);
+  }
+
+  // --- EASTER EGGS ---
+  let keyBuffer = "";
+  document.addEventListener('keydown', (e) => {
+    keyBuffer += e.key.toLowerCase();
+    if (keyBuffer.length > 10) keyBuffer = keyBuffer.slice(-10);
+    if (keyBuffer.includes('lina')) {
+      document.querySelectorAll('.hidden-msg').forEach(msg => msg.classList.add('revealed'));
+    }
+    if (keyBuffer.includes('0310') || keyBuffer.includes('1998')) {
+      const overlay = document.getElementById('modalOverlay');
+      document.getElementById('modalTitle').textContent = "03.10.1998";
+      document.getElementById('modalContent').textContent = "Le jour où tu es née, le monde ne savait pas\nqu'il venait de créer mon futur chez-moi.\n\n25 ans. Elle 26.\nLa distance : infinie.";
+      document.getElementById('lockInputContainer').style.display = 'none';
+      overlay.classList.add('active');
+      keyBuffer = ""; 
+    }
+  });
+
+  console.log("%c TWO HELLS ", "color: #cfaa68; font-size: 20px; font-family: serif;");
+  console.log("Je sais que tu regardes le code.");
+  console.log("Mais tu ne trouveras pas la ligne qui répare ça.");
+  console.log("I'm sorry, Lina.");
+
+</script>
+</body>
+</html>
+
